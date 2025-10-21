@@ -1,0 +1,541 @@
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Monedas</title>
+    <style>
+        /* CSS - style.css */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Conversor Card */
+        .converter-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        select, input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        input[type="number"] {
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Swap Button */
+        .swap-section {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .swap-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .swap-btn:hover {
+            background: #5a67d8;
+            transform: rotate(180deg);
+        }
+
+        /* Result Display */
+        .result-display {
+            background: #f8f9fa;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #667eea;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Convert Button */
+        .convert-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+
+        .convert-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .convert-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Result Details */
+        .result-details {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* About Section */
+        .about-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .about-card h2 {
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .author-info {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .author-info h3 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #666;
+            font-style: italic;
+        }
+
+        .description {
+            color: #555;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .footer h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .contact-info p {
+            margin-bottom: 5px;
+        }
+
+        /* Error States */
+        .error {
+            border-color: #e53e3e !important;
+        }
+
+        .error-message {
+            color: #e53e3e;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* Loading State */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px auto;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .converter-card {
+                padding: 20px;
+            }
+
+            .input-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="container">
+        <div class="header">
+            <h1>💱 Conversor de Monedas</h1>
+            <p>Convierte entre las principales monedas del mundo</p>
+        </div>
+
+        <!-- Conversor Principal -->
+        <div class="converter-card">
+            <h2 class="card-title">💰 Convertir Moneda</h2>
+            
+            <!-- Moneda de Origen -->
+            <div class="form-group">
+                <label for="fromCurrency">De:</label>
+                <div class="input-row">
+                    <select id="fromCurrency">
+                        <option value="USD">🇺🇸 USD - Dólar Estadounidense</option>
+                        <option value="EUR">🇪🇺 EUR - Euro</option>
+                        <option value="GBP">🇬🇧 GBP - Libra Esterlina</option>
+                        <option value="JPY">🇯🇵 JPY - Yen Japonés</option>
+                        <option value="CNY">🇨🇳 CNY - Yuan Chino</option>
+                        <option value="CAD">🇨🇦 CAD - Dólar Canadiense</option>
+                        <option value="AUD">🇦🇺 AUD - Dólar Australiano</option>
+                        <option value="CHF">🇨🇭 CHF - Franco Suizo</option>
+                        <option value="MXN">🇲🇽 MXN - Peso Mexicano</option>
+                        <option value="BRL">🇧🇷 BRL - Real Brasileño</option>
+                        <option value="KRW">🇰🇷 KRW - Won Surcoreano</option>
+                        <option value="INR">🇮🇳 INR - Rupia India</option>
+                        <option value="RUB">🇷🇺 RUB - Rublo Ruso</option>
+                        <option value="ARS">🇦🇷 ARS - Peso Argentino</option>
+                        <option value="CLP">🇨🇱 CLP - Peso Chileno</option>
+                        <option value="COP">🇨🇴 COP - Peso Colombiano</option>
+                        <option value="SEK">🇸🇪 SEK - Corona Sueca</option>
+                        <option value="NOK">🇳🇴 NOK - Corona Noruega</option>
+                        <option value="ZAR">🇿🇦 ZAR - Rand Sudafricano</option>
+                        <option value="TRY">🇹🇷 TRY - Lira Turca</option>
+                    </select>
+                    <input type="number" id="amount" placeholder="Cantidad" min="0" step="0.01">
+                </div>
+            </div>
+
+            <!-- Botón de Intercambio -->
+            <div class="swap-section">
+                <button id="swapBtn" class="swap-btn">⇅</button>
+            </div>
+
+            <!-- Moneda de Destino -->
+            <div class="form-group">
+                <label for="toCurrency">A:</label>
+                <div class="input-row">
+                    <select id="toCurrency">
+                        <option value="EUR">🇪🇺 EUR - Euro</option>
+                        <option value="USD">🇺🇸 USD - Dólar Estadounidense</option>
+                        <option value="GBP">🇬🇧 GBP - Libra Esterlina</option>
+                        <option value="JPY">🇯🇵 JPY - Yen Japonés</option>
+                        <option value="CNY">🇨🇳 CNY - Yuan Chino</option>
+                        <option value="CAD">🇨🇦 CAD - Dólar Canadiense</option>
+                        <option value="AUD">🇦🇺 AUD - Dólar Australiano</option>
+                        <option value="CHF">🇨🇭 CHF - Franco Suizo</option>
+                        <option value="MXN">🇲🇽 MXN - Peso Mexicano</option>
+                        <option value="BRL">🇧🇷 BRL - Real Brasileño</option>
+                        <option value="KRW">🇰🇷 KRW - Won Surcoreano</option>
+                        <option value="INR">🇮🇳 INR - Rupia India</option>
+                        <option value="RUB">🇷🇺 RUB - Rublo Ruso</option>
+                        <option value="ARS">🇦🇷 ARS - Peso Argentino</option>
+                        <option value="CLP">🇨🇱 CLP - Peso Chileno</option>
+                        <option value="COP">🇨🇴 COP - Peso Colombiano</option>
+                        <option value="SEK">🇸🇪 SEK - Corona Sueca</option>
+                        <option value="NOK">🇳🇴 NOK - Corona Noruega</option>
+                        <option value="ZAR">🇿🇦 ZAR - Rand Sudafricano</option>
+                        <option value="TRY">🇹🇷 TRY - Lira Turca</option>
+                    </select>
+                    <div class="result-display" id="result">0.00</div>
+                </div>
+            </div>
+
+            <!-- Botón de Conversión -->
+            <button id="convertBtn" class="convert-btn">🔄 Convertir</button>
+
+            <!-- Detalles del Resultado -->
+            <div id="resultDetails" class="result-details" style="display: none;">
+                <div>
+                    <strong>Tasa de cambio:</strong> <span id="exchangeRate">--</span><br>
+                    <strong>Fecha:</strong> <span id="conversionTime">--</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Acerca de -->
+        <div class="about-card">
+           
+            <div class="author-info">
+                <h3>Juan Pablo Aldana</h3>
+                <p>Mecatronica 11-7</p>
+            </div>
+            <div class="description">
+                <p>
+                    <strong>Conversor de Monedas</strong> es una aplicación web simple y efectiva 
+                    que permite convertir entre 20 monedas principales del mundo. 
+                    Desarrollada con HTML5, CSS3 y JavaScript vanilla.
+                </p>
+             
+        </div>
+
+       
+        </div>
+    </div>
+
+    <script>
+        // JavaScript - app.js
+
+        // Tasas de cambio (relativas al USD)
+        const rates = {
+            USD: 1,        // Base
+            EUR: 0.95,     // Euro
+            GBP: 0.82,     // Libra Esterlina
+            JPY: 149.3,    // Yen Japonés
+            CNY: 7.19,     // Yuan Chino
+            CAD: 1.36,     // Dólar Canadiense
+            AUD: 1.52,     // Dólar Australiano
+            CHF: 0.91,     // Franco Suizo
+            MXN: 17.25,    // Peso Mexicano
+            BRL: 4.98,     // Real Brasileño
+            KRW: 1329.50,  // Won Surcoreano
+            INR: 83.15,    // Rupia India
+            RUB: 91.20,    // Rublo Ruso
+            ARS: 350.75,   // Peso Argentino
+            CLP: 875.20,   // Peso Chileno
+            COP: 4120.30,  // Peso Colombiano
+            SEK: 10.87,    // Corona Sueca
+            NOK: 10.52,    // Corona Noruega
+            ZAR: 18.25,    // Rand Sudafricano
+            TRY: 27.80     // Lira Turca
+        };
+
+        // Referencias DOM
+        const fromCurrency = document.getElementById('fromCurrency');
+        const toCurrency = document.getElementById('toCurrency');
+        const amount = document.getElementById('amount');
+        const result = document.getElementById('result');
+        const convertBtn = document.getElementById('convertBtn');
+        const swapBtn = document.getElementById('swapBtn');
+        const resultDetails = document.getElementById('resultDetails');
+        const exchangeRate = document.getElementById('exchangeRate');
+        const conversionTime = document.getElementById('conversionTime');
+
+        // Función principal de conversión
+        function convertCurrency() {
+            // Validar entrada
+            const amountValue = parseFloat(amount.value);
+            
+            if (!amountValue || amountValue <= 0) {
+                showError('Por favor ingresa un monto válido mayor a 0');
+                return;
+            }
+
+            if (amountValue > 999999999) {
+                showError('El monto es demasiado grande');
+                return;
+            }
+
+            // Obtener monedas seleccionadas
+            const from = fromCurrency.value;
+            const to = toCurrency.value;
+
+            // Calcular conversión
+            // Fórmula: resultado = (monto / tasaOrigen) * tasaDestino
+            const convertedAmount = (amountValue / rates[from]) * rates[to];
+            
+            // Mostrar resultado
+            result.textContent = convertedAmount.toFixed(2);
+            
+            // Mostrar detalles
+            const rate = (rates[to] / rates[from]).toFixed(4);
+            exchangeRate.textContent = `1 ${from} = ${rate} ${to}`;
+            conversionTime.textContent = new Date().toLocaleString('es-CO');
+            resultDetails.style.display = 'block';
+
+            // Limpiar errores
+            clearErrors();
+        }
+
+        // Función para intercambiar monedas
+        function swapCurrencies() {
+            const tempValue = fromCurrency.value;
+            fromCurrency.value = toCurrency.value;
+            toCurrency.value = tempValue;
+            
+            // Si hay un monto, reconvertir automáticamente
+            if (amount.value) {
+                convertCurrency();
+            }
+        }
+
+        // Función para mostrar errores
+        function showError(message) {
+            clearErrors();
+            amount.classList.add('error');
+            
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-message';
+            errorDiv.textContent = message;
+            amount.parentNode.appendChild(errorDiv);
+            
+            result.textContent = '❌ Error';
+            resultDetails.style.display = 'none';
+        }
+
+        // Función para limpiar errores
+        function clearErrors() {
+            amount.classList.remove('error');
+            const errorMessages = document.querySelectorAll('.error-message');
+            errorMessages.forEach(error => error.remove());
+        }
+
+        // Event Listeners
+        convertBtn.addEventListener('click', convertCurrency);
+        swapBtn.addEventListener('click', swapCurrencies);
+
+        // Conversión automática al escribir (con delay)
+        let timeoutId;
+        amount.addEventListener('input', function() {
+            clearTimeout(timeoutId);
+            timeoutId = setTimeout(() => {
+                if (amount.value) {
+                    convertCurrency();
+                } else {
+                    result.textContent = '0.00';
+                    resultDetails.style.display = 'none';
+                    clearErrors();
+                }
+            }, 500);
+        });
+
+        // Conversión automática al cambiar monedas
+        fromCurrency.addEventListener('change', () => {
+            if (amount.value) convertCurrency();
+        });
+
+        toCurrency.addEventListener('change', () => {
+            if (amount.value) convertCurrency();
+        });
+
+        // Validación en tiempo real
+        amount.addEventListener('input', function() {
+            // Solo permitir números y punto decimal
+            this.value = this.value.replace(/[^0-9.]/g, '');
+            
+            // Evitar múltiples puntos decimales
+            const parts = this.value.split('.');
+            if (parts.length > 2) {
+                this.value = parts[0] + '.' + parts.slice(1).join('');
+            }
+        });
+
+        // Inicialización
+        console.log('💱 Conversor de Monedas cargado correctamente');
+        console.log('📊 Monedas soportadas:', Object.keys(rates).length);
+    </script>
+</body>
+</html>
